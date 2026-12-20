@@ -1,157 +1,103 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07110f">
-<title>ALPHA-1 RADIO</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110f"><title>ALPHA-1 RADIO</title>
 <style>
 :root{color-scheme:dark;--bg:#07110f;--panel:#0b1915;--line:#24483a;--green:#a7e8bd;--muted:#739687;--amber:#d5b878}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#173126 0,#07110f 58%);color:#e1f0e8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:grid;place-items:center;padding:22px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#173126 0,#07110f 58%);color:#e1f0e8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:grid;place-items:center;padding:22px}
 main{width:min(100%,520px);border:1px solid var(--line);background:linear-gradient(160deg,#10221b,#08120f 70%);padding:clamp(22px,6vw,38px);box-shadow:0 18px 70px #0009;position:relative}
 main:before,main:after{content:"";position:absolute;width:18px;height:18px;border-color:#527d67;border-style:solid}
 main:before{top:9px;left:9px;border-width:1px 0 0 1px}main:after{right:9px;bottom:9px;border-width:0 1px 1px 0}
 .kicker{color:var(--muted);font-size:11px;letter-spacing:.22em}.brand{font-size:clamp(30px,8vw,43px);letter-spacing:.08em;margin:12px 0 4px;color:var(--green);text-shadow:0 0 22px #75d49b33}
-.sub{font-size:11px;color:#9db9aa;letter-spacing:.12em}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:25px 0}
-.statusrow{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.12em}
-.status{color:var(--amber)}.status.live{color:#8df2ad;text-shadow:0 0 12px #8df2ad66}
-.meterlabel{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:22px 0 8px;letter-spacing:.1em}
-.meter{height:8px;background:#020806;border:1px solid #1c382d;overflow:hidden}.bar{height:100%;width:0%;background:linear-gradient(90deg,#4c9b70,#b7ed9c,#e4c77e);transition:width .06s}
-button{width:100%;margin:27px 0 12px;padding:17px 12px;border:1px solid #7fbd98;background:#173b2b;color:#d9f5e2;font:700 14px ui-monospace,monospace;letter-spacing:.12em;cursor:pointer;min-height:56px}
-button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:wait}
-.note{font:12px/1.8 system-ui,sans-serif;color:#a6bdb0;margin-top:14px}
-.tech{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#648576;font-size:10px;margin-top:25px;letter-spacing:.08em}
-.pill{border:1px solid #315544;padding:5px 8px;color:#a8cbb5}
-.small{font-size:10px;color:#789888;line-height:1.7;margin-top:14px}
-</style>
-</head>
-<body>
-<main>
-  <div class="kicker">TACTICAL COMMUNICATION SYSTEM</div>
-  <h1 class="brand">ALPHA-1 RADIO</h1>
-  <div class="sub">PILOT RADIO VOICE // PROTOTYPE 04</div>
-  <div class="rule"></div>
-  <div class="statusrow"><span>CHANNEL 01</span><span id="status" class="status">STANDBY</span></div>
-  <div class="meterlabel"><span>MIC INPUT</span><span id="levelText">— dB</span></div>
-  <div class="meter"><div class="bar" id="meter"></div></div>
-  <button id="toggle">▶ START TRANSMISSION</button>
-  <div class="note">マイクへのアクセスを許可して起動します。声の自然さを残しながら、酸素マスク越しの軽いこもり感と、映画・ゲーム風の無線処理を加えます。イヤホン／ヘッドホンで音量を下げて試してください。</div>
-  <div class="rule"></div>
-  <div class="statusrow"><span>VOICE PROFILE</span><span class="pill">A BASE / B CINEMATIC</span></div>
-  <div class="tech"><span>MASK TONE: SUBTLE</span><span>RADIO BAND: 180–3400 Hz</span><span>LOCAL MONITOR</span></div>
-  <div class="small">音声はこの端末内で処理されます。送信・録音・外部サーバーへのアップロードは行いません。</div>
+.sub{font-size:11px;color:#9db9aa;letter-spacing:.12em}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:24px 0}
+.statusrow{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.12em}.status{color:var(--amber)}.status.live{color:#8df2ad;text-shadow:0 0 12px #8df2ad66}
+.meterlabel{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:21px 0 8px;letter-spacing:.1em}.meter{height:8px;background:#020806;border:1px solid #1c382d;overflow:hidden}.bar{height:100%;width:0%;background:linear-gradient(90deg,#4c9b70,#b7ed9c,#e4c77e);transition:width .06s}
+button{width:100%;margin:25px 0 12px;padding:17px 12px;border:1px solid #7fbd98;background:#173b2b;color:#d9f5e2;font:700 14px ui-monospace,monospace;letter-spacing:.12em;cursor:pointer;min-height:56px}button:disabled{opacity:.5;cursor:wait}
+.note{font:12px/1.8 system-ui,sans-serif;color:#a6bdb0;margin-top:14px}.pill{border:1px solid #315544;padding:5px 8px;color:#a8cbb5;font-size:10px}
+.tech{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;color:#789888;font-size:10px;margin-top:22px;letter-spacing:.06em}
+.control{margin-top:19px}.control label{display:flex;justify-content:space-between;font-size:11px;color:#9bb9a8;margin-bottom:8px}.control input{width:100%;accent-color:#91d5a8}
+.small{font:10px/1.7 system-ui,sans-serif;color:#789888;margin-top:15px}
+</style></head>
+<body><main>
+<div class="kicker">TACTICAL COMMUNICATION SYSTEM</div><h1 class="brand">ALPHA-1 RADIO</h1><div class="sub">PILOT RADIO VOICE // PROTOTYPE 05</div>
+<div class="rule"></div>
+<div class="statusrow"><span>CHANNEL 01</span><span id="status" class="status">STANDBY</span></div>
+<div class="meterlabel"><span>MIC INPUT</span><span id="levelText">— dB</span></div><div class="meter"><div class="bar" id="meter"></div></div>
+<button id="toggle">▶ START TRANSMISSION</button>
+<div class="control"><label for="intensity"><span>OXYGEN MASK CHARACTER</span><span id="intensityValue">70%</span></label><input id="intensity" type="range" min="0" max="100" value="70"></div>
+<div class="note">戦闘機パイロット風のマスク音声を目指した新しい音響処理です。スライダーでマスクの存在感を調整できます。イヤホン／ヘッドホンを使い、最初は端末音量を低めにしてください。</div>
+<div class="rule"></div><div class="statusrow"><span>VOICE PROFILE</span><span class="pill">FIGHTER PILOT / A+B</span></div>
+<div class="tech"><span>MASK RESONANCE</span><span>SOFT SATURATION</span><span>RADIO LINK</span></div>
+<div class="small">音声は端末内でリアルタイム処理されます。録音・送信・外部サーバーへのアップロードは行いません。マイク許可が必要です。</div>
 </main>
 <script>
-(() => {
-  const button = document.getElementById('toggle');
-  const status = document.getElementById('status');
-  const meter = document.getElementById('meter');
-  const levelText = document.getElementById('levelText');
-  let stream = null, ctx = null, source = null, analyser = null, raf = 0;
-  let nodes = [];
-
-  function stopMeter(){
-    cancelAnimationFrame(raf);
-    meter.style.width = '0%';
-    levelText.textContent = '— dB';
-  }
-  function beep(frequency, duration, volume){
-    if (!ctx) return;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine'; osc.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.025);
-    gain.gain.setValueAtTime(volume, ctx.currentTime + duration/1000 - 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration/1000);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + duration/1000 + 0.02);
-  }
-  function animateMeter(){
-    if (!analyser) return;
-    const data = new Uint8Array(analyser.fftSize);
-    const draw = () => {
-      analyser.getByteTimeDomainData(data);
-      let sum = 0;
-      for (let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
-      const rms = Math.sqrt(sum/data.length);
-      const db = rms > 0.00001 ? 20*Math.log10(rms) : -90;
-      const pct = Math.max(0,Math.min(100,(db+55)*2.0));
-      meter.style.width = pct + '%';
-      levelText.textContent = Math.round(db) + ' dB';
-      raf = requestAnimationFrame(draw);
-    };
-    draw();
-  }
-  async function start(){
-    button.disabled = true;
-    try{
-      stream = await navigator.mediaDevices.getUserMedia({audio:{
-        echoCancellation:false, noiseSuppression:false, autoGainControl:false
-      }});
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      ctx = new AudioCtx();
-      if (ctx.state === 'suspended') await ctx.resume();
-      source = ctx.createMediaStreamSource(stream);
-
-      // A-base: preserve intelligibility and natural vocal character.
-      const highpass = ctx.createBiquadFilter();
-      highpass.type = 'highpass'; highpass.frequency.value = 180; highpass.Q.value = 0.7;
-      const lowpass = ctx.createBiquadFilter();
-      lowpass.type = 'lowpass'; lowpass.frequency.value = 3400; lowpass.Q.value = 0.65;
-
-      // Gentle mask resonance: a restrained presence dip and soft upper-mid contour.
-      const maskBody = ctx.createBiquadFilter();
-      maskBody.type = 'peaking'; maskBody.frequency.value = 850; maskBody.Q.value = 0.85; maskBody.gain.value = -1.8;
-      const maskPresence = ctx.createBiquadFilter();
-      maskPresence.type = 'peaking'; maskPresence.frequency.value = 1850; maskPresence.Q.value = 0.9; maskPresence.gain.value = 1.4;
-
-      const compressor = ctx.createDynamicsCompressor();
-      compressor.threshold.value = -23;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 2.4;
-      compressor.attack.value = 0.012;
-      compressor.release.value = 0.18;
-
-      const makeup = ctx.createGain(); makeup.gain.value = 1.12;
-      analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
-
-      source.connect(highpass);
-      highpass.connect(lowpass);
-      lowpass.connect(maskBody);
-      maskBody.connect(maskPresence);
-      maskPresence.connect(compressor);
-      compressor.connect(makeup);
-      makeup.connect(analyser);
-      analyser.connect(ctx.destination);
-      nodes = [source,highpass,lowpass,maskBody,maskPresence,compressor,makeup,analyser];
-
-      status.textContent = 'TRANSMITTING'; status.classList.add('live');
-      button.textContent = '■ STOP TRANSMISSION';
-      beep(1180,95,0.035);
-      animateMeter();
-    }catch(err){
-      console.error(err);
-      status.textContent = 'MIC ERROR';
-      alert('マイクを起動できませんでした。Safariのマイク許可と、ページがHTTPSで開かれていることを確認してください。');
-      await cleanup();
-    }finally{button.disabled=false;}
-  }
-  async function cleanup(){
-    stopMeter();
-    try{if(stream) stream.getTracks().forEach(t=>t.stop());}catch(e){}
-    try{if(ctx){await ctx.close();}}catch(e){}
-    stream=null;ctx=null;source=null;analyser=null;nodes=[];
-    status.textContent='STANDBY';status.classList.remove('live');
-    button.textContent='▶ START TRANSMISSION';
-  }
-  button.addEventListener('click', async ()=>{
-    if(stream){beep(720,75,0.025);await cleanup();}
-    else await start();
-  });
-  window.addEventListener('pagehide', ()=>{if(stream) stream.getTracks().forEach(t=>t.stop());});
+(()=>{
+const $=id=>document.getElementById(id),button=$('toggle'),status=$('status'),meter=$('meter'),levelText=$('levelText'),slider=$('intensity');
+let stream=null,ctx=null,source=null,analyser=null,raf=0,nodes={},dry=null,wet=null,mix=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function setParam(p,v){p.setTargetAtTime(v,ctx.currentTime,.035)}
+function beep(freq,dur,vol){
+ if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;
+ g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(vol,ctx.currentTime+.02);
+ g.gain.setValueAtTime(vol,ctx.currentTime+dur/1000-.035);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+dur/1000);
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur/1000+.02);
+}
+function makeFilter(type,f,q,g){const n=ctx.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q||.7;if(g!==undefined)n.gain.value=g;return n}
+function makeSaturation(amount){
+ const sh=ctx.createWaveShaper(),curve=new Float32Array(2048);
+ for(let i=0;i<curve.length;i++){const x=i*2/(curve.length-1)-1;curve[i]=Math.tanh((1+amount*5)*x)/Math.tanh(1+amount*5)}
+ sh.curve=curve;sh.oversample='4x';return sh;
+}
+function buildGraph(){
+ // Dry path keeps intelligibility; processed path adds the vocal-mask character.
+ dry=ctx.createGain();wet=ctx.createGain();mix=ctx.createGain();
+ const hp=makeFilter('highpass',145,.72),lp=makeFilter('lowpass',3900,.65);
+ const body=makeFilter('peaking',430,1.05,2.5),honk=makeFilter('peaking',1050,1.15,5.2);
+ const nasal=makeFilter('peaking',1850,1.0,2.2),edge=makeFilter('peaking',2850,1.0,-2.5);
+ const sat=makeSaturation(.10),radioHP=makeFilter('highpass',230,.7),radioLP=makeFilter('lowpass',3100,.7);
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-25;comp.knee.value=20;comp.ratio.value=2.8;comp.attack.value=.008;comp.release.value=.16;
+ source.connect(dry);dry.connect(mix);
+ source.connect(hp);hp.connect(lp);lp.connect(body);body.connect(honk);honk.connect(nasal);nasal.connect(edge);edge.connect(sat);sat.connect(radioHP);radioHP.connect(radioLP);radioLP.connect(comp);comp.connect(wet);wet.connect(mix);
+ const out=ctx.createGain();out.gain.value=.82;mix.connect(out);
+ analyser=ctx.createAnalyser();analyser.fftSize=1024;out.connect(analyser);analyser.connect(ctx.destination);
+ nodes={hp,lp,body,honk,nasal,edge,sat,radioHP,radioLP,comp,out};
+ updateMix();
+}
+function updateMix(){
+ if(!ctx||!dry||!wet)return;
+ const x=Number(slider.value)/100;
+ // Crossfade conservatively so the processed resonance is audible without losing speech.
+ setParam(dry.gain,1-.48*x);setParam(wet.gain,.08+.82*x);
+ $('intensityValue').textContent=slider.value+'%';
+}
+slider.addEventListener('input',updateMix);
+function animate(){
+ if(!analyser)return;const data=new Uint8Array(analyser.fftSize);
+ const draw=()=>{analyser.getByteTimeDomainData(data);let sum=0;for(const n of data){const v=(n-128)/128;sum+=v*v}
+ const rms=Math.sqrt(sum/data.length),db=rms>1e-5?20*Math.log10(rms):-90;
+ meter.style.width=clamp((db+55)*2,0,100)+'%';levelText.textContent=Math.round(db)+' dB';raf=requestAnimationFrame(draw)};
+ draw();
+}
+async function stop(){
+ cancelAnimationFrame(raf);meter.style.width='0%';levelText.textContent='— dB';
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ if(ctx){try{await ctx.close()}catch(e){}}
+ stream=ctx=source=analyser=dry=wet=mix=null;nodes={};
+ status.textContent='STANDBY';status.classList.remove('live');button.textContent='▶ START TRANSMISSION';
+}
+async function start(){
+ button.disabled=true;
+ try{
+ if(!navigator.mediaDevices?.getUserMedia)throw new Error('Microphone API unavailable');
+ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();if(ctx.state==='suspended')await ctx.resume();
+ source=ctx.createMediaStreamSource(stream);buildGraph();animate();beep(1180,95,.028);
+ status.textContent='TRANSMITTING';status.classList.add('live');button.textContent='■ STOP TRANSMISSION';
+ }catch(e){console.error(e);alert('マイクを起動できませんでした。Safariのマイク許可とHTTPS接続を確認してください。');await stop()}
+ finally{button.disabled=false}
+}
+button.addEventListener('click',async()=>{if(stream){beep(720,75,.02);await stop()}else await start()});
+window.addEventListener('pagehide',()=>{if(stream)stream.getTracks().forEach(t=>t.stop())});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
