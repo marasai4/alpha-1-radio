@@ -15,7 +15,7 @@
 const button=document.getElementById('toggle'),statusEl=document.getElementById('status'),screenEl=document.getElementById('screen'),errorEl=document.getElementById('error'),meter=document.getElementById('meter');
 let stream=null,ctx=null,source=null,analyser=null,raf=0,nodes=[];
 function stop(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx&&ctx.state!=='closed')ctx.close();stream=null;ctx=null;source=null;nodes=[];screenEl.classList.remove('active');statusEl.textContent='STANDBY';button.classList.remove('on');button.textContent='▶  START TRANSMISSION';meter.style.width='12%';}
-function animate(){if(!analyser)return;const data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data);let sum=0;for(let i=0;i<data.length;i++)sum+=data[i];const level=Math.min(100,Math.max(5,(sum/data.length-30)*2.5));meter.style.width=level+'%';raf=requestAnimationFrame(animate);}
+function animate(){if(!analyser)return;const data=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(data);let sum=0;for(let i=0;i<data.length;i++)sum+=data[i]*data[i];const rms=Math.sqrt(sum/data.length);const db=20*Math.log10(Math.max(rms,0.00001));const level=Math.min(100,Math.max(3,(db+55)*2.1));meter.style.width=level+'%';raf=requestAnimationFrame(animate);}
 async function start(){errorEl.textContent='';button.disabled=true;try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('このブラウザではマイク機能を利用できません。SafariでHTTPSのページを開いてください。');stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();source=ctx.createMediaStreamSource(stream);
 const high=ctx.createBiquadFilter();high.type='highpass';high.frequency.value=260;high.Q.value=.8;
 const low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=2900;low.Q.value=.7;
@@ -23,7 +23,7 @@ const presence=ctx.createBiquadFilter();presence.type='peaking';presence.frequen
 const shaper=ctx.createWaveShaper();const curve=new Float32Array(4096);for(let i=0;i<curve.length;i++){const x=i*2/(curve.length-1)-1;curve[i]=Math.tanh(x*1.65)*.88;}shaper.curve=curve;shaper.oversample='4x';
 const comp=ctx.createDynamicsCompressor();comp.threshold.value=-22;comp.knee.value=18;comp.ratio.value=3.5;comp.attack.value=.004;comp.release.value=.18;
 const out=ctx.createGain();out.gain.value=.82;analyser=ctx.createAnalyser();analyser.fftSize=256;
-source.connect(high);high.connect(low);low.connect(presence);presence.connect(shaper);shaper.connect(comp);comp.connect(out);out.connect(analyser);analyser.connect(ctx.destination);nodes=[source,high,low,presence,shaper,comp,out,analyser];
+source.connect(high);high.connect(low);low.connect(presence);presence.connect(shaper);shaper.connect(comp);comp.connect(out);out.connect(analyser);analyser.fftSize=1024;analyser.smoothingTimeConstant=.72;analyser.connect(ctx.destination);nodes=[source,high,low,presence,shaper,comp,out,analyser];
 screenEl.classList.add('active');statusEl.textContent='TRANSMITTING';button.classList.add('on');button.textContent='■  END TRANSMISSION';animate();
 }catch(e){stop();errorEl.textContent=e.name==='NotAllowedError'?'マイクの使用が許可されませんでした。Safariのサイト設定でマイクを許可してください。':(e.message||'起動できませんでした。');}finally{button.disabled=false;}}
 button.addEventListener('click',()=>{if(stream)stop();else start();});window.addEventListener('pagehide',stop);
